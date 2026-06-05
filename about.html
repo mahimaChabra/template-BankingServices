@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Chime</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chime: {
+              950: "#062617",
+              900: "#0A3A28",
+              850: "#0E4B32",
+              800: "#114E36",
+              700: "#1B6447",
+              600: "#2B7A57",
+              500: "#3D8E65",
+              300: "#BFECCF",
+              200: "#DDF7E5",
+              150: "#EAFBF0",
+              100: "#F4FCF6",
+              50: "#F8FFF9"
+            }
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(0,0,0,0.12)",
+            card: "0 20px 40px rgba(2, 35, 19, 0.14)",
+          },
+          borderRadius: {
+            xl2: "1.5rem"
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: #eaf6ee;
+      color: #093520;
+    }
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 26%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 22%),
+        radial-gradient(circle at 75% 85%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+    .section-mint {
+      background:
+        linear-gradient(180deg, rgba(250,255,251,0.6), rgba(234,249,238,0.8)),
+        linear-gradient(135deg, #f3fff6 0%, #dbf5e2 100%);
+    }
+    .section-dark {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(110, 241, 154, 0.18), transparent 34%),
+        radial-gradient(circle at 80% 25%, rgba(76, 204, 130, 0.14), transparent 30%),
+        linear-gradient(135deg, #08301f 0%, #0a3c27 50%, #08351f 100%);
+    }
+    .legal-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(9, 53, 32, 0.74);
+    }
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <div class="min-h-screen">
+    <header class="section-dark grain relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-chime-300 blur-3xl"></div>
+        <div class="absolute top-24 left-1/3 h-64 w-64 rounded-full bg-lime-300 blur-3xl"></div>
+      </div>
+      <nav class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 lg:px-8">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-chime-300 text-chime-950 font-extrabold">c</div>
+          <span class="text-lg font-extrabold tracking-tight">chime</span>
+        </a>
+        <div class="hidden items-center gap-8 text-sm font-semibold text-white/85 md:flex">
+          <a href="about.html" aria-current="page" class="text-white">About</a>
+          <a href="services.html" class="transition hover:text-white">Services</a>
+          <a href="gallery.html" class="transition hover:text-white">Gallery</a>
+          <a href="testimonials.html" class="transition hover:text-white">Testimonials</a>
+          <a href="contact.html" class="transition hover:text-white">Contact</a>
+        </div>
+        <a href="contact.html" class="rounded-full bg-chime-300 px-4 py-2 text-sm font-extrabold text-chime-950 transition hover:bg-white">Open an account</a>
+      </nav>
+
+      <section class="mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-6 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24 lg:pt-10">
+        <div data-hero class="max-w-2xl">
+          <div class="mb-5 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+            About Chime
+          </div>
+          <h1 class="max-w-xl text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[4.25rem]">
+            Banking built to
+            <span class="block">feel lighter, faster,</span>
+            <span class="block">and more human.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
+            From the homepage promise to the product details, the story stays the same: keep fees low, make money movement easier, and give people clearer control over their everyday finances.
+          </p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-2xl font-extrabold text-chime-300">0</div>
+              <p class="mt-1 text-sm text-white/72">Monthly fee focus</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-2xl font-extrabold text-chime-300">2 days</div>
+              <p class="mt-1 text-sm text-white/72">Early direct deposit potential</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-2xl font-extrabold text-chime-300">$200</div>
+              <p class="mt-1 text-sm text-white/72">Fee-free overdraft cushion for eligible members</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-lg">
+          <div class="absolute left-1/2 top-8 h-48 w-48 -translate-x-1/2 rounded-full bg-chime-300/30 blur-3xl"></div>
+          <div class="relative h-[420px] sm:h-[470px]">
+            <div class="absolute right-4 top-2 rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="w-64 rounded-[1.5rem] bg-gradient-to-br from-chime-100 to-white p-5 text-chime-950">
+                <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-700">Our mission</div>
+                <p class="mt-3 text-lg font-extrabold leading-7">Make modern banking more accessible and less expensive.</p>
+              </div>
+            </div>
+            <div class="absolute left-8 top-16 rotate-[-12deg] rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-52 w-72 rounded-[1.5rem] bg-gradient-to-br from-white via-chime-100 to-chime-200 p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">values</span>
+                </div>
+                <div class="mt-14">
+                  <div class="text-xs font-bold uppercase tracking-[0.25em] text-chime-700">Built for members</div>
+                  <div class="mt-3 text-2xl font-extrabold">Clear, calm, and easy to use</div>
+                </div>
+                <div class="mt-8 flex items-end justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-[0.24em] text-chime-700">Design principle</div>
+                    <div class="mt-2 h-10 w-16 rounded-lg bg-chime-900"></div>
+                  </div>
+                  <div class="text-right text-sm font-bold text-chime-700">Member-first</div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute bottom-4 right-2 rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-44 w-72 rounded-[1.5rem] bg-gradient-to-br from-[#f2f4ef] to-white p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">trust</span>
+                </div>
+                <div class="mt-10 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-[0.24em] text-chime-700">Security</div>
+                    <div class="mt-2 text-xl font-extrabold">Protect the everyday</div>
+                  </div>
+                  <div class="h-14 w-14 rounded-full bg-chime-300"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section data-reveal class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <p class="text-sm font-extrabold uppercase tracking-[0.24em] text-chime-700">Our origin</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">
+              We started with one simple idea: everyday banking should not be expensive.
+            </h2>
+          </div>
+          <div data-stagger class="mt-10 grid gap-4 lg:grid-cols-3">
+            <article data-item class="rounded-[1.6rem] bg-white p-6 shadow-soft">
+              <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-700">2013 mindset</div>
+              <h3 class="mt-3 text-2xl font-extrabold text-chime-950">Build around the paycheck.</h3>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">The homepage focus on direct deposit, faster access, and fee relief shows the product center of gravity: helping people stretch every dollar further.</p>
+            </article>
+            <article data-item class="rounded-[1.6rem] bg-white p-6 shadow-soft">
+              <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-700">Today</div>
+              <h3 class="mt-3 text-2xl font-extrabold text-chime-950">A banking app with fewer speed bumps.</h3>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">Card controls, alerts, and fee-conscious account features are designed to keep the experience simple when life gets busy.</p>
+            </article>
+            <article data-item class="rounded-[1.6rem] bg-white p-6 shadow-soft">
+              <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-700">Next</div>
+              <h3 class="mt-3 text-2xl font-extrabold text-chime-950">Keep removing friction.</h3>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">We keep the same theme across pages because the brand promise is narrow and clear: useful features, fewer fees, and a calmer money experience.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div class="order-2 lg:order-1">
+            <div class="inline-flex rounded-full border border-white/12 bg-white/7 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+              What guides us
+            </div>
+            <h2 class="mt-4 max-w-xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Four principles shape every product choice.
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-white/72 sm:text-lg">
+              Each principle reflects what the homepage already tells you about the brand: fewer fees, more control, faster access, and support that feels real.
+            </p>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2">
+              <div class="glass rounded-2xl p-5 text-white">
+                <h3 class="text-lg font-extrabold text-white">Fee-conscious by design</h3>
+                <p class="mt-2 text-sm leading-6 text-white/74">Keep the core checking experience simple and low-friction.</p>
+              </div>
+              <div class="glass rounded-2xl p-5 text-white">
+                <h3 class="text-lg font-extrabold text-white">Built for real life</h3>
+                <p class="mt-2 text-sm leading-6 text-white/74">Offer tools people can actually use on payday, on the go, and when plans change.</p>
+              </div>
+              <div class="glass rounded-2xl p-5 text-white">
+                <h3 class="text-lg font-extrabold text-white">Security with clarity</h3>
+                <p class="mt-2 text-sm leading-6 text-white/74">Keep card controls, alerts, and account protection easy to understand.</p>
+              </div>
+              <div class="glass rounded-2xl p-5 text-white">
+                <h3 class="text-lg font-extrabold text-white">Human support</h3>
+                <p class="mt-2 text-sm leading-6 text-white/74">When banking gets confusing, the path to help should stay short.</p>
+              </div>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <div class="mx-auto max-w-md rounded-[2rem] bg-chime-950 p-4 shadow-card">
+              <div class="rounded-[1.5rem] bg-white p-5">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-extrabold text-chime-950">Decision checklist</div>
+                  <div class="text-xs font-bold text-chime-700">Brand filter</div>
+                </div>
+                <div class="mt-6 space-y-3">
+                  <div class="rounded-2xl bg-chime-100 p-4">
+                    <div class="text-xs font-bold uppercase tracking-[0.22em] text-chime-700">Question one</div>
+                    <div class="mt-2 text-base font-extrabold text-chime-950">Does this save time or reduce fees?</div>
+                  </div>
+                  <div class="rounded-2xl bg-chime-100 p-4">
+                    <div class="text-xs font-bold uppercase tracking-[0.22em] text-chime-700">Question two</div>
+                    <div class="mt-2 text-base font-extrabold text-chime-950">Does it make money feel clearer?</div>
+                  </div>
+                  <div class="rounded-2xl bg-chime-100 p-4">
+                    <div class="text-xs font-bold uppercase tracking-[0.22em] text-chime-700">Question three</div>
+                    <div class="mt-2 text-base font-extrabold text-chime-950">Can members trust it at a glance?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <article class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-3xl font-extrabold text-chime-950">$0</div>
+              <h3 class="mt-2 text-lg font-extrabold text-chime-950">Monthly fee focus</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">The brand keeps returning to the same promise: less drag on the everyday account experience.</p>
+            </article>
+            <article class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-3xl font-extrabold text-chime-950">24/7</div>
+              <h3 class="mt-2 text-lg font-extrabold text-chime-950">Support availability</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">People should be able to get help when they are actually using the app.</p>
+            </article>
+            <article class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-3xl font-extrabold text-chime-950">47k+</div>
+              <h3 class="mt-2 text-lg font-extrabold text-chime-950">ATM network reach</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">Convenience matters when cash is still part of the real world.</p>
+            </article>
+            <article class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-3xl font-extrabold text-chime-950">$200</div>
+              <h3 class="mt-2 text-lg font-extrabold text-chime-950">Helpful cushion</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">A backup buffer can keep a small setback from becoming a bigger one.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+          <div>
+            <div class="inline-flex rounded-full border border-white/12 bg-white/7 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+              The promise
+            </div>
+            <h2 class="mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              We keep the same promise on every page: make banking feel simpler.
+            </h2>
+            <p class="mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg">
+              The homepage is built around that promise, and these pages expand it with focused stories about the people, tools, and support behind the product.
+            </p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="glass rounded-2xl p-5 text-white">
+                <div class="text-sm font-bold text-chime-300">Clarity</div>
+                <p class="mt-2 text-sm leading-6 text-white/74">Say what the feature does and who it helps.</p>
+              </div>
+              <div class="glass rounded-2xl p-5 text-white">
+                <div class="text-sm font-bold text-chime-300">Control</div>
+                <p class="mt-2 text-sm leading-6 text-white/74">Put account actions in the member’s hands.</p>
+              </div>
+              <div class="glass rounded-2xl p-5 text-white">
+                <div class="text-sm font-bold text-chime-300">Confidence</div>
+                <p class="mt-2 text-sm leading-6 text-white/74">Keep the interface calm when money gets messy.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-[2rem] bg-chime-100 p-6 shadow-soft">
+            <h3 class="text-2xl font-extrabold text-chime-950">Ready to explore the product story?</h3>
+            <p class="mt-3 text-sm leading-7 text-chime-900/72">Move next to Services for the product map, Gallery for the visual lookbook, or Contact when you are ready to talk.</p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href="services.html" class="inline-flex items-center justify-center rounded-full bg-chime-900 px-5 py-3 text-sm font-extrabold text-white">See services</a>
+              <a href="gallery.html" class="inline-flex items-center justify-center rounded-full border border-chime-900/10 px-5 py-3 text-sm font-extrabold text-chime-950">Open gallery</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="footer" class="section-mint border-t border-white/50 px-5 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr_0.9fr_0.9fr_1fr]">
+          <div>
+            <a href="index.html" class="flex items-center gap-3 text-chime-950">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-chime-900 text-white font-extrabold">c</div>
+              <span class="text-xl font-extrabold tracking-tight">chime</span>
+            </a>
+            <p class="mt-4 max-w-xs text-sm leading-7 text-chime-900/72">Banking that helps you keep more of your money and manage the everyday without unnecessary fees.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Company</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="about.html" class="transition hover:text-chime-950">About us</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Services</a></li>
+              <li><a href="gallery.html" class="transition hover:text-chime-950">Gallery</a></li>
+              <li><a href="testimonials.html" class="transition hover:text-chime-950">Testimonials</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Resources</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="contact.html" class="transition hover:text-chime-950">Help center</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Fee-free ATMs</a></li>
+              <li><a href="services.html#security" class="transition hover:text-chime-950">Security center</a></li>
+              <li><a href="contact.html" class="transition hover:text-chime-950">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Personal</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="services.html#checking" class="transition hover:text-chime-950">Checking</a></li>
+              <li><a href="services.html#savings" class="transition hover:text-chime-950">Savings</a></li>
+              <li><a href="services.html#builder" class="transition hover:text-chime-950">Credit builder</a></li>
+              <li><a href="services.html#overdraft" class="transition hover:text-chime-950">SpotMe</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Get the app</h3>
+            <div class="mt-4 space-y-3">
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>App Store</span>
+                <span>↗</span>
+              </a>
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>Google Play</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-chime-900/10 pt-8 legal-text">
+          <p>
+            Banking services provided by The Bancorp Bank, N.A. or Stride Bank, N.A., Members FDIC. The Chime Visa Debit Card is issued by The Bancorp Bank, N.A. or Stride Bank, N.A.; pursuant to a license from Visa U.S.A. Inc. and may be used everywhere Visa debit cards are accepted.
+          </p>
+          <p class="mt-4">
+            Eligibility requirements and fee structures apply to certain features. Overdraft-related features, SpotMe, and direct deposit timing are subject to account status and qualifying criteria. Access to fee-free ATMs is subject to network availability.
+          </p>
+          <p class="mt-4">
+            Chime does not charge a monthly fee for its checking account. Third-party fees may apply. Promotional offers are subject to eligibility and may vary by customer and time period. Please review the full terms and conditions before opening an account.
+          </p>
+          <p class="mt-4">© 2026 Chime. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReduced) {
+      gsap.from("[data-hero] > *", {
+        y: 20,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out"
+      });
+
+      gsap.utils.toArray("[data-reveal]").forEach((section) => {
+        gsap.from(section, {
+          scrollTrigger: { trigger: section, start: "top 82%" },
+          opacity: 0,
+          y: 28,
+          duration: 0.8,
+          ease: "power3.out"
+        });
+      });
+
+      gsap.utils.toArray("[data-stagger]").forEach((group) => {
+        const items = group.querySelectorAll("[data-item]");
+        if (!items.length) return;
+        gsap.from(items, {
+          scrollTrigger: { trigger: group, start: "top 80%" },
+          opacity: 0,
+          y: 26,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: "power3.out"
+        });
+      });
+    }
+  </script>
+</body>
+</html>

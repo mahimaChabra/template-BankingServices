@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime Checking Account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chime: {
+              950: "#062617",
+              900: "#0A3A28",
+              850: "#0E4B32",
+              800: "#114E36",
+              700: "#1B6447",
+              600: "#2B7A57",
+              500: "#3D8E65",
+              300: "#BFECCF",
+              200: "#DDF7E5",
+              150: "#EAFBF0",
+              100: "#F4FCF6",
+              50: "#F8FFF9"
+            }
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(0,0,0,0.12)",
+            card: "0 20px 40px rgba(2, 35, 19, 0.14)",
+          },
+          borderRadius: {
+            xl2: "1.5rem"
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: #eaf6ee;
+      color: #093520;
+    }
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 26%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 22%),
+        radial-gradient(circle at 75% 85%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+    .section-mint {
+      background:
+        linear-gradient(180deg, rgba(250,255,251,0.6), rgba(234,249,238,0.8)),
+        linear-gradient(135deg, #f3fff6 0%, #dbf5e2 100%);
+    }
+    .section-dark {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(110, 241, 154, 0.18), transparent 34%),
+        radial-gradient(circle at 80% 25%, rgba(76, 204, 130, 0.14), transparent 30%),
+        linear-gradient(135deg, #08301f 0%, #0a3c27 50%, #08351f 100%);
+    }
+    .legal-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(9, 53, 32, 0.74);
+    }
+    .accordion-button[aria-expanded="true"] .chev {
+      transform: rotate(45deg);
+    }
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .phone-shadow {
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <div class="min-h-screen">
+    <header class="section-dark grain relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-chime-300 blur-3xl"></div>
+        <div class="absolute top-24 left-1/3 h-64 w-64 rounded-full bg-lime-300 blur-3xl"></div>
+      </div>
+      <nav class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 text-white">
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-chime-300 text-chime-950 font-extrabold">c</div>
+          <span class="text-lg font-extrabold tracking-tight">chime</span>
+        </div>
+        <div class="hidden items-center gap-8 text-sm font-semibold text-white/85 md:flex">
+          <a href="about.html" class="transition hover:text-white">About</a>
+          <a href="services.html" class="transition hover:text-white">Services</a>
+          <a href="gallery.html" class="transition hover:text-white">Gallery</a>
+          <a href="testimonials.html" class="transition hover:text-white">Testimonials</a>
+          <a href="contact.html" class="transition hover:text-white">Contact</a>
+        </div>
+        <a href="contact.html" class="rounded-full bg-chime-300 px-4 py-2 text-sm font-extrabold text-chime-950 transition hover:bg-white">Open an account</a>
+      </nav>
+
+      <section id="hero" class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-6 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:pb-24 lg:pt-10">
+        <div class="max-w-2xl">
+          <div class="mb-5 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+            Overdraft up to $200
+          </div>
+          <h1 class="hero-title max-w-xl text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[4.25rem]">
+            Get up to $350
+            <span class="block">with a new Chime</span>
+            <span class="block">Checking Account.</span>
+          </h1>
+          <p class="hero-copy mt-6 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
+            No monthly fees, no minimum balance, and no hidden surprises. Open in minutes and start banking with tools designed to make everyday money feel lighter.
+          </p>
+          <div id="hero-cta" class="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="contact.html" class="inline-flex items-center justify-center rounded-full bg-chime-300 px-6 py-3.5 text-sm font-extrabold text-chime-950 shadow-soft transition hover:-translate-y-0.5 hover:bg-white">Get started</a>
+            <a href="services.html" class="inline-flex items-center justify-center rounded-full border border-white/18 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">See how it works</a>
+          </div>
+          <div class="hero-notes mt-8 grid gap-3 text-sm text-white/70 sm:grid-cols-3">
+            <div>
+              <p class="font-bold text-white">No monthly fee</p>
+              <p>Keep more of what you earn.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white">Early direct deposit</p>
+              <p>Get paid up to 2 days early.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white">Fee-free overdraft</p>
+              <p>Eligible members can qualify.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-lg">
+          <div class="absolute left-1/2 top-8 h-48 w-48 -translate-x-1/2 rounded-full bg-chime-300/30 blur-3xl"></div>
+          <div class="hero-card-wrap relative h-[420px] sm:h-[470px]">
+            <div class="absolute right-3 top-1 z-20 rounded-full bg-yellow-300 px-5 py-5 text-center font-extrabold text-chime-950 shadow-soft">
+              <div class="text-[0.65rem] uppercase tracking-[0.24em]">Up to</div>
+              <div class="text-4xl leading-none">$350</div>
+            </div>
+            <div class="absolute left-8 top-10 z-10 rotate-[-18deg] rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-52 w-72 rounded-[1.5rem] bg-gradient-to-br from-chime-100 via-white to-chime-200 p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">secure</span>
+                </div>
+                <div class="mt-14">
+                  <div class="text-xs font-bold uppercase tracking-[0.25em] text-chime-700">Checking account</div>
+                  <div class="mt-3 text-2xl font-extrabold">$12,480.92</div>
+                </div>
+                <div class="mt-8 flex items-end justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-[0.24em] text-chime-700">Debit card</div>
+                    <div class="mt-2 h-10 w-16 rounded-lg bg-chime-900"></div>
+                  </div>
+                  <div class="text-right text-sm font-bold text-chime-700">VISA</div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute bottom-6 right-0 z-10 rotate-[12deg] rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-44 w-72 rounded-[1.5rem] bg-gradient-to-br from-[#f2f4ef] to-white p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">visa</span>
+                </div>
+                <div class="mt-10 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-[0.24em] text-chime-700">Member since</div>
+                    <div class="mt-2 text-xl font-extrabold">2026</div>
+                  </div>
+                  <div class="h-14 w-14 rounded-full bg-chime-300"></div>
+                </div>
+                <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-chime-700">
+                  <span class="h-2 w-2 rounded-full bg-chime-500"></span>
+                  No fees, no drama
+                </div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-8 h-36 w-36 rounded-full bg-chime-300/30 blur-2xl"></div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="benefits" class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <p class="section-kicker text-sm font-extrabold uppercase tracking-[0.24em] text-chime-700">Most loved</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">
+              Meet The #1 Most Loved Banking App.
+            </h2>
+            <p class="mt-4 max-w-2xl text-base leading-7 text-chime-900/72 sm:text-lg">
+              Open a checking account, get set up for direct deposit, and unlock a simple path to your full bonus offer.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-4 lg:grid-cols-3">
+            <article class="benefit-card rounded-[1.6rem] bg-chime-950 p-6 text-white shadow-card">
+              <p class="text-sm font-bold text-chime-300">Make purchases</p>
+              <p class="mt-4 max-w-xs text-sm leading-6 text-white/72">Get 1% cash back on debit card purchases and keep your everyday spending working for you.</p>
+              <div class="mt-10 text-5xl font-extrabold tracking-tight">$100</div>
+            </article>
+            <article class="benefit-card rounded-[1.6rem] bg-chime-950 p-6 text-white shadow-card">
+              <p class="text-sm font-bold text-chime-300">Set up direct deposit</p>
+              <p class="mt-4 max-w-xs text-sm leading-6 text-white/72">Earn $100 when you set up a qualifying direct deposit and get paid earlier than you expect.</p>
+              <div class="mt-10 text-5xl font-extrabold tracking-tight">$250</div>
+            </article>
+            <article class="benefit-card rounded-[1.6rem] bg-chime-950 p-6 text-white shadow-card">
+              <p class="text-sm font-bold text-chime-300">Get your total offer</p>
+              <p class="mt-4 max-w-xs text-sm leading-6 text-white/72">Stack your bonuses and see the full offer value once all requirements are met.</p>
+              <div class="mt-10 text-5xl font-extrabold tracking-tight">= $350</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-mint border-t border-white/40 px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div class="max-w-xl">
+            <h2 class="scroll-title text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">
+              Your money shouldn't cost money.
+            </h2>
+            <p class="mt-5 text-base leading-7 text-chime-900/75 sm:text-lg">
+              Banking should be simple, not expensive. Chime gives you tools to save time, avoid fees, and move money with more confidence.
+            </p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-3xl bg-white/80 p-5 shadow-soft backdrop-blur">
+              <div class="text-2xl font-extrabold text-chime-950">$0</div>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">Monthly fees to worry about.</p>
+            </div>
+            <div class="rounded-3xl bg-white/80 p-5 shadow-soft backdrop-blur">
+              <div class="text-2xl font-extrabold text-chime-950">2x</div>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">Potentially faster access to pay.</p>
+            </div>
+            <div class="rounded-3xl bg-white/80 p-5 shadow-soft backdrop-blur">
+              <div class="text-2xl font-extrabold text-chime-950">24/7</div>
+              <p class="mt-2 text-sm leading-6 text-chime-900/72">Support when life does not wait.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-mint border-t border-white/40 px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <h2 class="text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">
+              All the important checking perks.
+            </h2>
+            <p class="mt-4 text-base leading-7 text-chime-900/70 sm:text-lg">Banking features and benefits designed to make your everyday routine easier.</p>
+          </div>
+          <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div class="perk-card rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-chime-200 text-2xl">💸</div>
+              <h3 class="mt-4 text-lg font-extrabold text-chime-950">Get paid up to 2 days early</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/70">Direct deposit can help you access your paycheck sooner.</p>
+            </div>
+            <div class="perk-card rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-chime-200 text-2xl">🏧</div>
+              <h3 class="mt-4 text-lg font-extrabold text-chime-950">Over 47,000 fee-free ATMs</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/70">Access your money where you need it without extra fees.</p>
+            </div>
+            <div class="perk-card rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-chime-200 text-2xl">🛟</div>
+              <h3 class="mt-4 text-lg font-extrabold text-chime-950">Fee-free overdraft up to $200</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/70">Eligible members can get an extra cushion when they need it most.</p>
+            </div>
+            <div class="perk-card rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-chime-200 text-2xl">💬</div>
+              <h3 class="mt-4 text-lg font-extrabold text-chime-950">24/7 live support, with a real human</h3>
+              <p class="mt-2 text-sm leading-6 text-chime-900/70">Get help whenever you need clarity on your account.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+          <div class="relative order-2 lg:order-1">
+            <div class="absolute left-10 top-8 h-44 w-44 rounded-full bg-chime-300/30 blur-2xl"></div>
+            <div class="relative mx-auto h-[420px] max-w-md">
+              <div class="absolute left-4 top-4 rounded-2xl bg-white px-4 py-2 text-sm font-bold text-chime-950 shadow-soft">Chime Card</div>
+              <div class="absolute left-8 top-16 h-[290px] w-[270px] rounded-[2rem] bg-chime-950/20 p-5 shadow-soft backdrop-blur-sm">
+                <div class="h-full rounded-[1.5rem] bg-gradient-to-br from-white to-chime-200 p-5 text-chime-950">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold">chime</span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">debit</span>
+                  </div>
+                  <div class="mt-10 flex items-center gap-4">
+                    <div class="h-24 w-24 rounded-full bg-chime-300"></div>
+                    <div class="flex-1">
+                      <div class="h-8 w-full rounded-2xl bg-chime-900"></div>
+                      <div class="mt-4 h-3 w-3/4 rounded-full bg-chime-200"></div>
+                      <div class="mt-3 h-3 w-1/2 rounded-full bg-chime-200"></div>
+                    </div>
+                  </div>
+                  <div class="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-chime-700">Visa Debit Card</div>
+                </div>
+              </div>
+              <div class="absolute right-4 bottom-12 rounded-[1.5rem] bg-white/10 p-4 text-white shadow-soft backdrop-blur-md">
+                <div class="text-sm font-bold">Control your account.</div>
+                <div class="mt-2 text-xs text-white/70">Lock, unlock, or manage settings from your phone.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2">
+            <div class="inline-flex rounded-full border border-white/12 bg-white/7 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+              Chime Checking
+            </div>
+            <h2 class="mt-4 max-w-xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Chime Checking Account and Chime Visa Debit Card
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-white/72 sm:text-lg">
+              Enjoy a fee-conscious checking experience with a debit card that fits the way people actually spend today.
+            </p>
+            <p class="mt-4 max-w-xl text-base leading-7 text-white/72">
+              Use it for everyday purchases, cash access, and simple account management without the friction of traditional banking.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">
+              Safe, secure & trusted by millions.
+            </h2>
+            <div class="mt-8 space-y-3 border-t border-chime-900/10">
+              <button class="accordion-button flex w-full items-center justify-between border-b border-chime-900/10 py-4 text-left" aria-expanded="true" data-target="security-1">
+                <span class="text-base font-extrabold text-chime-950">Block your card</span>
+                <span class="chev inline-flex h-7 w-7 items-center justify-center rounded-full border border-chime-900/10 text-lg transition-transform">+</span>
+              </button>
+              <div id="security-1" class="accordion-panel pb-4 text-sm leading-7 text-chime-900/75">
+                If you misplace your card, you can instantly lock it in the app and restore access when you find it.
+              </div>
+              <button class="accordion-button flex w-full items-center justify-between border-b border-chime-900/10 py-4 text-left" aria-expanded="false" data-target="security-2">
+                <span class="text-base font-extrabold text-chime-950">Real-time alerts</span>
+                <span class="chev inline-flex h-7 w-7 items-center justify-center rounded-full border border-chime-900/10 text-lg transition-transform">+</span>
+              </button>
+              <div id="security-2" class="accordion-panel hidden pb-4 text-sm leading-7 text-chime-900/75">
+                Get notified when money moves, so you can stay on top of your account activity.
+              </div>
+              <button class="accordion-button flex w-full items-center justify-between border-b border-chime-900/10 py-4 text-left" aria-expanded="false" data-target="security-3">
+                <span class="text-base font-extrabold text-chime-950">Privacy and security</span>
+                <span class="chev inline-flex h-7 w-7 items-center justify-center rounded-full border border-chime-900/10 text-lg transition-transform">+</span>
+              </button>
+              <div id="security-3" class="accordion-panel hidden pb-4 text-sm leading-7 text-chime-900/75">
+                Multi-layer security and account controls help protect your money and personal information.
+              </div>
+              <button class="accordion-button flex w-full items-center justify-between border-b border-chime-900/10 py-4 text-left" aria-expanded="false" data-target="security-4">
+                <span class="text-base font-extrabold text-chime-950">Visa Zero Liability</span>
+                <span class="chev inline-flex h-7 w-7 items-center justify-center rounded-full border border-chime-900/10 text-lg transition-transform">+</span>
+              </button>
+              <div id="security-4" class="accordion-panel hidden pb-4 text-sm leading-7 text-chime-900/75">
+                Eligible purchases made with your Chime Visa Debit Card may be protected against unauthorized use.
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="absolute right-0 top-0 h-40 w-40 rounded-full bg-chime-300/50 blur-2xl"></div>
+            <div class="mx-auto max-w-md rounded-[2rem] bg-chime-950 p-4 shadow-card">
+              <div class="rounded-[1.5rem] bg-white p-4">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-extrabold text-chime-950">Security Center</div>
+                  <div class="text-xs font-bold text-chime-700">98%</div>
+                </div>
+                <div class="mt-6 rounded-[1.2rem] bg-chime-100 p-5">
+                  <div class="mx-auto h-44 w-28 rounded-[1.2rem] border-8 border-chime-950 bg-white p-3 phone-shadow">
+                    <div class="text-[10px] font-bold text-chime-950">Security</div>
+                    <div class="mt-4 h-20 rounded-full border-8 border-chime-300 border-t-chime-950"></div>
+                    <div class="mt-4 h-7 rounded-full bg-chime-950"></div>
+                    <div class="mt-3 h-3 rounded-full bg-chime-200"></div>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between rounded-2xl bg-chime-950 px-4 py-3 text-white">
+                  <span class="text-sm font-bold">Card controls</span>
+                  <span class="text-xs text-white/70">On</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-3xl">
+            <div class="inline-flex rounded-full border border-white/12 bg-white/7 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+              How to get Chime
+            </div>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Direct Deposit. Direct benefits.
+            </h2>
+            <p class="mt-4 max-w-2xl text-base leading-7 text-white/72 sm:text-lg">
+              Set up direct deposit to unlock faster access, clearer budgeting, and more value from your checking account.
+            </p>
+          </div>
+          <div class="mt-10 grid gap-4 lg:grid-cols-3">
+            <article class="rounded-[1.6rem] bg-chime-100 p-5 shadow-soft">
+              <div class="flex items-center gap-2 text-sm font-bold text-chime-950">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-chime-900 text-white">1</span>
+                Set up your way
+              </div>
+              <p class="mt-3 text-sm leading-6 text-chime-900/72">Move money easily with direct deposit and manage everyday cash flow in one place.</p>
+              <div class="mt-6 rounded-[1.3rem] bg-white p-4">
+                <div class="h-3 w-2/3 rounded-full bg-chime-200"></div>
+                <div class="mt-3 h-28 rounded-[1rem] bg-chime-950 p-4 text-white">
+                  <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-300">Deposit</div>
+                  <div class="mt-6 text-2xl font-extrabold">$1,825.00</div>
+                </div>
+              </div>
+            </article>
+            <article class="rounded-[1.6rem] bg-chime-100 p-5 shadow-soft">
+              <div class="flex items-center gap-2 text-sm font-bold text-chime-950">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-chime-900 text-white">2</span>
+                Access your benefits
+              </div>
+              <p class="mt-3 text-sm leading-6 text-chime-900/72">Track eligibility and see rewards, overdraft features, and payment timing in the app.</p>
+              <div class="mt-6 rounded-[1.3rem] bg-white p-4">
+                <div class="rounded-[1rem] bg-chime-200 p-4">
+                  <div class="text-xs font-bold uppercase tracking-[0.22em] text-chime-700">Direct deposit</div>
+                  <div class="mt-2 text-xl font-extrabold text-chime-950">Status: Active</div>
+                </div>
+              </div>
+            </article>
+            <article class="rounded-[1.6rem] bg-chime-100 p-5 shadow-soft">
+              <div class="flex items-center gap-2 text-sm font-bold text-chime-950">
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-chime-900 text-white">3</span>
+                Keep it going
+              </div>
+              <p class="mt-3 text-sm leading-6 text-chime-900/72">Stay in control with payments, balance tracking, and a clearer view of where your money goes.</p>
+              <div class="mt-6 rounded-[1.3rem] bg-white p-4">
+                <div class="flex items-end justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-chime-700">Available</div>
+                    <div class="mt-2 text-3xl font-extrabold text-chime-950">$22,180</div>
+                  </div>
+                  <div class="h-16 w-20 rounded-2xl bg-chime-900"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <h2 class="text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">FAQs</h2>
+          <div class="mt-10 divide-y divide-chime-900/10 rounded-[1.5rem] bg-white/50 shadow-soft backdrop-blur">
+            <details class="group px-5 py-4" open>
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                What is Chime?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Chime is a banking app that offers checking, savings, and card features designed around lower fees and easier day-to-day money management.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                What is Chime's mission?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">To make financial tools more accessible and less expensive for everyday people.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                Who can use Chime?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Eligible U.S. residents who meet account opening criteria can apply.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                How does Chime make money?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Through a combination of interchange revenue and service partnerships, rather than monthly fees.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                When do I receive my Chime Visa Debit Card?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">After approval and account setup, the card is typically mailed shortly after.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                Does Chime charge any fees?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Many core features have no monthly fee, but some services may carry specific charges depending on use.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                How many ATMs accept the Chime debit card?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Chime members can access a large network of fee-free ATMs through partner networks.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                How do I get Chime?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">Open an account online, verify your identity, and start using the app after approval.</p>
+            </details>
+            <details class="group px-5 py-4">
+              <summary class="cursor-pointer list-none text-base font-bold text-chime-950 flex items-center justify-between">
+                Is Chime free?
+                <span class="text-xl text-chime-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 max-w-3xl text-sm leading-7 text-chime-900/72">The core experience is designed to be fee-conscious, with no monthly fee on the checking account.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" class="section-mint border-t border-white/50 px-5 py-16 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr_0.9fr_0.9fr_1fr]">
+            <div>
+              <div class="flex items-center gap-3 text-chime-950">
+                <div class="grid h-10 w-10 place-items-center rounded-full bg-chime-900 text-white font-extrabold">c</div>
+                <span class="text-xl font-extrabold tracking-tight">chime</span>
+              </div>
+              <p class="mt-4 max-w-xs text-sm leading-7 text-chime-900/72">Banking that helps you keep more of your money and manage the everyday without unnecessary fees.</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Company</h3>
+              <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="about.html" class="transition hover:text-chime-950">About us</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Services</a></li>
+              <li><a href="gallery.html" class="transition hover:text-chime-950">Gallery</a></li>
+              <li><a href="testimonials.html" class="transition hover:text-chime-950">Testimonials</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Resources</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="contact.html" class="transition hover:text-chime-950">Help center</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Fee-free ATMs</a></li>
+              <li><a href="services.html#security" class="transition hover:text-chime-950">Security center</a></li>
+              <li><a href="contact.html" class="transition hover:text-chime-950">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Personal</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="services.html#checking" class="transition hover:text-chime-950">Checking</a></li>
+              <li><a href="services.html#savings" class="transition hover:text-chime-950">Savings</a></li>
+              <li><a href="services.html#builder" class="transition hover:text-chime-950">Credit builder</a></li>
+              <li><a href="services.html#overdraft" class="transition hover:text-chime-950">SpotMe</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Get the app</h3>
+            <div class="mt-4 space-y-3">
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>App Store</span>
+                <span>↗</span>
+              </a>
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>Google Play</span>
+                <span>↗</span>
+              </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 border-t border-chime-900/10 pt-8 legal-text">
+            <p>
+              Banking services provided by The Bancorp Bank, N.A. or Stride Bank, N.A., Members FDIC. The Chime Visa Debit Card is issued by The Bancorp Bank, N.A. or Stride Bank, N.A.; pursuant to a license from Visa U.S.A. Inc. and may be used everywhere Visa debit cards are accepted.
+            </p>
+            <p class="mt-4">
+              Eligibility requirements and fee structures apply to certain features. Overdraft-related features, SpotMe, and direct deposit timing are subject to account status and qualifying criteria. Access to fee-free ATMs is subject to network availability.
+            </p>
+            <p class="mt-4">
+              Chime does not charge a monthly fee for its checking account. Third-party fees may apply. Promotional offers are subject to eligibility and may vary by customer and time period. Please review the full terms and conditions before opening an account.
+            </p>
+            <p class="mt-4">© 2026 Chime. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReduced) {
+      gsap.from(".hero-title", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out" });
+      gsap.from(".hero-copy", { y: 18, opacity: 0, duration: 0.8, delay: 0.12, ease: "power2.out" });
+      gsap.from(".hero-actions", { y: 18, opacity: 0, duration: 0.8, delay: 0.22, ease: "power2.out" });
+      gsap.from(".hero-notes > div", { y: 14, opacity: 0, duration: 0.7, delay: 0.28, stagger: 0.08, ease: "power2.out" });
+      gsap.from(".hero-card-wrap > *", { scale: 0.96, opacity: 0, duration: 0.9, delay: 0.2, stagger: 0.08, ease: "back.out(1.7)" });
+
+      gsap.utils.toArray([
+        ".section-kicker",
+        "#benefits h2",
+        "#benefits p",
+        ".benefit-card",
+        ".perk-card",
+        ".scroll-title",
+        "#security h2",
+        "#security .accordion-button",
+        ".section-dark h2",
+        "#faq h2",
+        "footer"
+      ]).forEach((el) => {
+        gsap.from(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: "top 82%",
+          },
+          opacity: 0,
+          y: 28,
+          duration: 0.8,
+          ease: "power3.out"
+        });
+      });
+
+      gsap.from(".benefit-card", {
+        scrollTrigger: {
+          trigger: "#benefits",
+          start: "top 65%",
+        },
+        opacity: 0,
+        y: 26,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out"
+      });
+
+      gsap.from(".perk-card", {
+        scrollTrigger: {
+          trigger: ".perk-card",
+          start: "top 85%",
+        },
+        opacity: 0,
+        y: 24,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power3.out"
+      });
+    }
+
+    document.querySelectorAll(".accordion-button").forEach((button) => {
+      const panel = document.getElementById(button.dataset.target);
+      button.addEventListener("click", () => {
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        if (expanded) {
+          panel.classList.add("hidden");
+        } else {
+          panel.classList.remove("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

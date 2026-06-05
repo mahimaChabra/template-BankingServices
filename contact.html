@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chime: {
+              950: "#062617",
+              900: "#0A3A28",
+              850: "#0E4B32",
+              800: "#114E36",
+              700: "#1B6447",
+              600: "#2B7A57",
+              500: "#3D8E65",
+              300: "#BFECCF",
+              200: "#DDF7E5",
+              150: "#EAFBF0",
+              100: "#F4FCF6",
+              50: "#F8FFF9"
+            }
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(0,0,0,0.12)",
+            card: "0 20px 40px rgba(2, 35, 19, 0.14)",
+          },
+          borderRadius: {
+            xl2: "1.5rem"
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: "Manrope", sans-serif; background: #eaf6ee; color: #093520; }
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 26%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 22%),
+        radial-gradient(circle at 75% 85%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 18%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+    .section-mint {
+      background:
+        linear-gradient(180deg, rgba(250,255,251,0.6), rgba(234,249,238,0.8)),
+        linear-gradient(135deg, #f3fff6 0%, #dbf5e2 100%);
+    }
+    .section-dark {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(110, 241, 154, 0.18), transparent 34%),
+        radial-gradient(circle at 80% 25%, rgba(76, 204, 130, 0.14), transparent 30%),
+        linear-gradient(135deg, #08301f 0%, #0a3c27 50%, #08351f 100%);
+    }
+    .legal-text { font-size: 11px; line-height: 1.6; color: rgba(9, 53, 32, 0.74); }
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <div class="min-h-screen">
+    <header class="section-dark grain relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-chime-300 blur-3xl"></div>
+        <div class="absolute top-24 left-1/3 h-64 w-64 rounded-full bg-lime-300 blur-3xl"></div>
+      </div>
+      <nav class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 lg:px-8">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-chime-300 text-chime-950 font-extrabold">c</div>
+          <span class="text-lg font-extrabold tracking-tight">chime</span>
+        </a>
+        <div class="hidden items-center gap-8 text-sm font-semibold text-white/85 md:flex">
+          <a href="about.html" class="transition hover:text-white">About</a>
+          <a href="services.html" class="transition hover:text-white">Services</a>
+          <a href="gallery.html" class="transition hover:text-white">Gallery</a>
+          <a href="testimonials.html" class="transition hover:text-white">Testimonials</a>
+          <a href="contact.html" aria-current="page" class="text-white">Contact</a>
+        </div>
+        <a href="contact.html" class="rounded-full bg-chime-300 px-4 py-2 text-sm font-extrabold text-chime-950 transition hover:bg-white">Open an account</a>
+      </nav>
+
+      <section class="mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-6 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:pb-24 lg:pt-10">
+        <div data-hero class="max-w-2xl">
+          <div class="mb-5 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">
+            Contact
+          </div>
+          <h1 class="max-w-xl text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[4.25rem]">
+            Talk to the team
+            <span class="block">behind the banking</span>
+            <span class="block">experience.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
+            If you want to open an account, ask a question, or get help with a feature, this contact page keeps the path short and the options easy to scan.
+          </p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-lg font-extrabold text-chime-300">Support</div>
+              <p class="mt-1 text-sm text-white/72">24/7 help availability</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-lg font-extrabold text-chime-300">Security</div>
+              <p class="mt-1 text-sm text-white/72">Account protection support</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-white">
+              <div class="text-lg font-extrabold text-chime-300">Accounts</div>
+              <p class="mt-1 text-sm text-white/72">Opening and onboarding help</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-lg">
+          <div class="absolute left-1/2 top-8 h-48 w-48 -translate-x-1/2 rounded-full bg-chime-300/30 blur-3xl"></div>
+          <div class="relative h-[420px] sm:h-[470px]">
+            <div class="absolute right-4 top-2 rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="w-60 rounded-[1.5rem] bg-chime-950 p-5 text-white">
+                <div class="text-xs font-bold uppercase tracking-[0.24em] text-chime-300">Fastest path</div>
+                <p class="mt-3 text-lg font-extrabold leading-7">Use the form for account questions and the app for in-product support.</p>
+              </div>
+            </div>
+            <div class="absolute left-8 top-14 rotate-[-13deg] rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-52 w-72 rounded-[1.5rem] bg-gradient-to-br from-white via-chime-100 to-chime-200 p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">help</span>
+                </div>
+                <div class="mt-12 text-2xl font-extrabold">Questions, routed cleanly.</div>
+                <div class="mt-4 text-sm leading-6 text-chime-900/72">Opening, cards, direct deposit, or account access.</div>
+              </div>
+            </div>
+            <div class="absolute bottom-4 right-0 rounded-[2rem] bg-white p-4 shadow-soft">
+              <div class="h-44 w-72 rounded-[1.5rem] bg-gradient-to-br from-[#f2f4ef] to-white p-5 text-chime-950">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold tracking-tight">chime</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-chime-700">hours</span>
+                </div>
+                <div class="mt-9 text-xl font-extrabold">Help is available when members need it.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section data-reveal class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <p class="text-sm font-extrabold uppercase tracking-[0.24em] text-chime-700">Ways to reach us</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-chime-950 sm:text-5xl">Pick the channel that matches the kind of help you need.</h2>
+          </div>
+          <div data-stagger class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <article data-item class="rounded-[1.6rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">App chat</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">Best for account-specific support, card questions, and in-the-moment help.</p>
+            </article>
+            <article data-item class="rounded-[1.6rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Email</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">Useful for account opening questions, document follow-up, and non-urgent requests.</p>
+            </article>
+            <article data-item class="rounded-[1.6rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Phone</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">Good when a transaction or a verification step needs a live conversation.</p>
+            </article>
+            <article data-item class="rounded-[1.6rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Help center</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">A quick place to find account basics, feature explanations, and guidance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1fr]">
+          <div class="rounded-[2rem] bg-white p-6 shadow-soft">
+            <h2 class="text-3xl font-extrabold tracking-tight text-chime-950 sm:text-4xl">Send a message</h2>
+            <p class="mt-3 text-sm leading-7 text-chime-900/72">Use this form for product questions, support follow-up, or to ask what the next step looks like for opening an account.</p>
+            <form class="mt-6 grid gap-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="grid gap-2 text-sm font-bold text-chime-950">
+                  First name
+                  <input type="text" class="rounded-2xl border border-chime-900/10 bg-chime-50 px-4 py-3 text-sm outline-none transition focus:border-chime-500" placeholder="First name" />
+                </label>
+                <label class="grid gap-2 text-sm font-bold text-chime-950">
+                  Last name
+                  <input type="text" class="rounded-2xl border border-chime-900/10 bg-chime-50 px-4 py-3 text-sm outline-none transition focus:border-chime-500" placeholder="Last name" />
+                </label>
+              </div>
+              <label class="grid gap-2 text-sm font-bold text-chime-950">
+                Email
+                <input type="email" class="rounded-2xl border border-chime-900/10 bg-chime-50 px-4 py-3 text-sm outline-none transition focus:border-chime-500" placeholder="name@example.com" />
+              </label>
+              <label class="grid gap-2 text-sm font-bold text-chime-950">
+                What can we help with?
+                <select class="rounded-2xl border border-chime-900/10 bg-chime-50 px-4 py-3 text-sm outline-none transition focus:border-chime-500">
+                  <option>Opening an account</option>
+                  <option>Checking or card support</option>
+                  <option>Direct deposit</option>
+                  <option>Security and access</option>
+                  <option>Other support</option>
+                </select>
+              </label>
+              <label class="grid gap-2 text-sm font-bold text-chime-950">
+                Message
+                <textarea rows="5" class="rounded-2xl border border-chime-900/10 bg-chime-50 px-4 py-3 text-sm outline-none transition focus:border-chime-500" placeholder="Tell us what happened or what you want to do next."></textarea>
+              </label>
+              <button type="button" class="inline-flex items-center justify-center rounded-full bg-chime-900 px-6 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5">Send message</button>
+            </form>
+          </div>
+          <div class="space-y-4">
+            <div class="rounded-[2rem] bg-chime-100 p-6 shadow-soft">
+              <h3 class="text-2xl font-extrabold text-chime-950">Support hours</h3>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-sm font-bold text-chime-950">Phone</div>
+                  <p class="mt-1 text-sm text-chime-900/72">24/7 availability</p>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-sm font-bold text-chime-950">Chat</div>
+                  <p class="mt-1 text-sm text-chime-900/72">Usually the fastest route</p>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-sm font-bold text-chime-950">Email</div>
+                  <p class="mt-1 text-sm text-chime-900/72">Best for follow-up</p>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-sm font-bold text-chime-950">Help articles</div>
+                  <p class="mt-1 text-sm text-chime-900/72">Always available</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-[2rem] bg-chime-950 p-6 text-white shadow-card">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-300">What to include</div>
+              <ul class="mt-4 space-y-3 text-sm leading-6 text-white/78">
+                <li>Transaction date or a screenshot of the issue.</li>
+                <li>Whether this is about opening, spending, or security.</li>
+                <li>The best way to reply if the team needs follow-up.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-mint px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-4 lg:grid-cols-3">
+            <div class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Mailing support</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">For account documents or formal notices, use the address tied to your support request.</p>
+            </div>
+            <div class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Accessibility</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">If you need a different communication method, say so in the form and the team can adjust.</p>
+            </div>
+            <div class="rounded-[1.5rem] bg-white p-5 shadow-soft">
+              <div class="text-sm font-bold uppercase tracking-[0.22em] text-chime-700">Security escalation</div>
+              <p class="mt-3 text-sm leading-7 text-chime-900/72">Lost card, suspicious access, or fraud concerns should be raised immediately.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-reveal class="section-dark px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <div class="inline-flex rounded-full border border-white/12 bg-white/7 px-4 py-1 text-xs font-bold uppercase tracking-[0.24em] text-chime-300">Next steps</div>
+              <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">If you are ready to start, the cleanest next step is to open an account.</h2>
+              <p class="mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg">The site is built to keep the path simple: learn the brand, explore services, see how it looks, read what people say, and then reach out.</p>
+            </div>
+            <div class="rounded-[2rem] bg-chime-100 p-6 shadow-soft">
+              <h3 class="text-2xl font-extrabold text-chime-950">Choose your route</h3>
+              <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                <a href="services.html" class="inline-flex items-center justify-center rounded-full bg-chime-900 px-5 py-3 text-sm font-extrabold text-white">Review services</a>
+                <a href="about.html" class="inline-flex items-center justify-center rounded-full border border-chime-900/10 px-5 py-3 text-sm font-extrabold text-chime-950">About the brand</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="section-mint border-t border-white/50 px-5 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr_0.9fr_0.9fr_1fr]">
+          <div>
+            <a href="index.html" class="flex items-center gap-3 text-chime-950">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-chime-900 text-white font-extrabold">c</div>
+              <span class="text-xl font-extrabold tracking-tight">chime</span>
+            </a>
+            <p class="mt-4 max-w-xs text-sm leading-7 text-chime-900/72">Banking that helps you keep more of your money and manage the everyday without unnecessary fees.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Company</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="about.html" class="transition hover:text-chime-950">About us</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Services</a></li>
+              <li><a href="gallery.html" class="transition hover:text-chime-950">Gallery</a></li>
+              <li><a href="testimonials.html" class="transition hover:text-chime-950">Testimonials</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Resources</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="contact.html" class="transition hover:text-chime-950">Help center</a></li>
+              <li><a href="services.html" class="transition hover:text-chime-950">Fee-free ATMs</a></li>
+              <li><a href="services.html#security" class="transition hover:text-chime-950">Security center</a></li>
+              <li><a href="contact.html" class="transition hover:text-chime-950">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Personal</h3>
+            <ul class="mt-4 space-y-3 text-sm text-chime-900/75">
+              <li><a href="services.html#checking" class="transition hover:text-chime-950">Checking</a></li>
+              <li><a href="services.html#savings" class="transition hover:text-chime-950">Savings</a></li>
+              <li><a href="services.html#builder" class="transition hover:text-chime-950">Credit builder</a></li>
+              <li><a href="services.html#overdraft" class="transition hover:text-chime-950">SpotMe</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-[0.22em] text-chime-700">Get the app</h3>
+            <div class="mt-4 space-y-3">
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>App Store</span><span>↗</span>
+              </a>
+              <a href="contact.html" class="flex items-center justify-between rounded-2xl bg-chime-900 px-4 py-3 text-sm font-bold text-white">
+                <span>Google Play</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-chime-900/10 pt-8 legal-text">
+          <p>Banking services provided by The Bancorp Bank, N.A. or Stride Bank, N.A., Members FDIC. The Chime Visa Debit Card is issued by The Bancorp Bank, N.A. or Stride Bank, N.A.; pursuant to a license from Visa U.S.A. Inc. and may be used everywhere Visa debit cards are accepted.</p>
+          <p class="mt-4">Eligibility requirements and fee structures apply to certain features. Overdraft-related features, SpotMe, and direct deposit timing are subject to account status and qualifying criteria. Access to fee-free ATMs is subject to network availability.</p>
+          <p class="mt-4">Chime does not charge a monthly fee for its checking account. Third-party fees may apply. Promotional offers are subject to eligibility and may vary by customer and time period. Please review the full terms and conditions before opening an account.</p>
+          <p class="mt-4">© 2026 Chime. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      gsap.from("[data-hero] > *", { y: 20, opacity: 0, duration: 0.85, stagger: 0.12, ease: "power3.out" });
+      gsap.utils.toArray("[data-reveal]").forEach((section) => {
+        gsap.from(section, { scrollTrigger: { trigger: section, start: "top 82%" }, opacity: 0, y: 28, duration: 0.8, ease: "power3.out" });
+      });
+      gsap.utils.toArray("[data-stagger]").forEach((group) => {
+        const items = group.querySelectorAll("[data-item]");
+        if (!items.length) return;
+        gsap.from(items, { scrollTrigger: { trigger: group, start: "top 80%" }, opacity: 0, y: 26, duration: 0.75, stagger: 0.12, ease: "power3.out" });
+      });
+    }
+  </script>
+</body>
+</html>
